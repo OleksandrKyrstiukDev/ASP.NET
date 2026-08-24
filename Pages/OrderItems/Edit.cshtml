@@ -1,0 +1,79 @@
+﻿@page "{orderId:guid}"
+@model Laboratory_4.Pages.OrderItems.EditModel
+
+<h2>Редагування позицій замовлення</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="OrderId" />
+
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Піцца</th>
+                <th>Кількість</th>
+                <th>Знижка (%)</th>
+                <th>❌</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Items.Count; i++)
+            {
+                <tr>
+                    <td>@Model.Items[i].Pizza?.Name</td>
+
+                    <td>
+                        <input asp-for="Items[i].Quantity" class="form-control" min="1" />
+                    </td>
+
+                    <td>
+                        <input asp-for="Items[i].Discount" class="form-control" min="0" max="100" step="0.01" />
+                    </td>
+
+                    <td>
+                        <button type="submit"
+                                formaction="?handler=Delete&pizzaId=@Model.Items[i].PizzaId"
+                                formmethod="post"
+                                class="btn btn-danger btn-sm">❌</button>
+                    </td>
+
+                    <input type="hidden" asp-for="Items[i].PizzaId" />
+                    <input type="hidden" asp-for="Items[i].OrderId" />
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <hr />
+    <h4>Додати позицію</h4>
+
+    <div class="row">
+        <div class="col">
+            <select asp-for="NewItem.PizzaId" class="form-select">
+                <option value="">-- Оберіть піццу --</option>
+                @foreach (var pizza in Model.Pizzas)
+                {
+                    <option value="@pizza.PizzaId">@pizza.Name (@pizza.Price)</option>
+                }
+            </select>
+        </div>
+
+        <div class="col">
+            <input asp-for="NewItem.Quantity" type="number" class="form-control" min="1" value="1"/>
+        </div>
+
+        <div class="col">
+            <input asp-for="NewItem.Discount" type="number" class="form-control"
+                   min="0" max="100" step="1" />
+        </div>
+    </div>
+
+    <button type="submit" formaction="?handler=Add" class="btn btn-primary mt-3">
+        ➕ Додати позицію
+    </button>
+
+    <button type="submit" formaction="?handler=Save" class="btn btn-success mt-3">
+        ✅ Зберегти і повернутись
+    </button>
+</form>
+
+<a asp-page="/Orders/Index" class="btn btn-secondary mt-3">⬅ Назад</a>

@@ -1,0 +1,35 @@
+﻿@page "{id:guid}"
+@model Laboratory_4.Pages.Pizzas.EditModel
+
+<h2 class="mb-4 text-center">✏️ Редагувати піцу</h2>
+
+<form method="post" class="border p-4 rounded shadow-sm bg-light">
+    <input type="hidden" asp-for="Pizza.PizzaId" />
+
+    <div class="mb-3">
+        <label asp-for="Pizza.Name" class="form-label fw-bold"></label>
+        <input asp-for="Pizza.Name" class="form-control" />
+        <span asp-validation-for="Pizza.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Pizza.Description" class="form-label fw-bold"></label>
+        <input asp-for="Pizza.Description" class="form-control" />
+        <span asp-validation-for="Pizza.Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Pizza.Price" class="form-label fw-bold"></label>
+        <input asp-for="Pizza.Price" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Pizza.Price" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">💾 Оновити</button>
+        <a asp-page="./Index" class="btn btn-outline-secondary">↩️ Назад</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

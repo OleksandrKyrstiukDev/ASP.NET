@@ -1,0 +1,27 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Pizzeria Manager";
+}
+
+<div class="home-container">
+    <h1 class="home-title">🍕 Pizzeria Manager</h1>
+    <p class="home-subtitle">Ласкаво просимо! Оберіть розділ для роботи:</p>
+
+    <div class="card-container">
+        <a asp-page="/Pizzas/Index" class="home-card">
+            <div class="home-icon">🍕</div>
+            <h4>Піцца</h4>
+        </a>
+
+        <a asp-page="/Customers/Index" class="home-card">
+            <div class="home-icon">👤</div>
+            <h4>Клієнти</h4>
+        </a>
+
+        <a asp-page="/Orders/Index" class="home-card">
+            <div class="home-icon">🧾</div>
+            <h4>Замовлення</h4>
+        </a>
+    </div>
+</div>
